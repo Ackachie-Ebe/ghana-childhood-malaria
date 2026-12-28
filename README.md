@@ -18,6 +18,10 @@ I prepared two maps from the spatial baseline model. One shows predicted test po
 
 I examined travel time to a city, local insecticide-treated net coverage and a rainfall-to-potential-evapotranspiration ratio. An additional 30 minutes of travel time was associated with approximately 16% higher odds of a positive rapid test after accounting for the other predictors and spatial variation (adjusted odds ratio 1.16, 95% credible interval 1.07–1.25). Travel time here measures access to a city. The data do not establish that longer travel caused higher malaria test positivity.
 
+I compared four models fitted to the same 615 survey clusters. The spatial baseline scored better on both model comparison criteria than the model with the three predictors alone. Adding net coverage, travel time to a city and aridity to the spatial baseline improved the fit further. DIC fell from 1674.31 to 1659.79 and WAIC fell from 1699.91 to 1688.57. Lower values are preferred for both criteria.
+
+[View the four-model comparison table](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/results/model-comparison.csv)
+
 ## A decision that mattered
 
 The survey covariate for net coverage carries a 2020 label. I compared two net-use rasters with the survey-cluster values. The 2019 raster gave a closer match, so I documented it as a proxy when preparing the prediction data. The two baseline maps use the spatial effect and intercept. The travel-time association comes from the separate adjusted model.
