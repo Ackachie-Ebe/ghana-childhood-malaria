@@ -8,6 +8,8 @@ A survey records what happened in the communities it reached. My question was ho
 - [Predicted malaria test positivity (%)](https://ackachie-ebe.github.io/ghana-childhood-malaria/baseline-positivity.html) — See how the model estimates rapid-test positivity among children aged 6–59 months across Ghana.
 - [Uncertainty in the prediction (percentage points)](https://ackachie-ebe.github.io/ghana-childhood-malaria/baseline-uncertainty.html) — Darker purple marks places where the model’s estimate is less precise.
 
+[Reproduce the analysis](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/REPRODUCIBILITY.md) · [Browse the R scripts](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/tree/main/scripts)
+
 ## From survey tests to a map
 
 I analysed 4,397 children with valid rapid tests across 615 survey clusters. Of those tested, 894 had a positive result. These are counts from the analytic sample. I linked each cluster’s number of positive tests and number tested to its survey location and used Bayesian binomial models in R-INLA.
