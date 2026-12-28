@@ -3,6 +3,10 @@
 **Enoch Ackachie-Ebe | 2022 Ghana Demographic and Health Survey**
 
 A survey records what happened in the communities it reached. My question was how much those observations could tell us about the places between them. I used malaria rapid-test results from children aged 6–59 months to model geographic variation in test positivity and to show how uncertain the estimates were.
+## Explore the interactive maps
+
+- [Predicted malaria test positivity (%)](https://ackachie-ebe.github.io/ghana-childhood-malaria/baseline-positivity.html) — See how the model estimates rapid-test positivity among children aged 6–59 months across Ghana.
+- [Uncertainty in the prediction (percentage points)](https://ackachie-ebe.github.io/ghana-childhood-malaria/baseline-uncertainty.html) — Darker purple marks places where the model’s estimate is less precise.
 
 ## From survey tests to a map
 
