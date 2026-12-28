@@ -22,6 +22,13 @@ I examined travel time to a city, local insecticide-treated net coverage and a r
 
 The survey covariate for net coverage carries a 2020 label. I compared two net-use rasters with the survey-cluster values. The 2019 raster gave a closer match, so I documented it as a proxy when preparing the prediction data. The two baseline maps use the spatial effect and intercept. The travel-time association comes from the separate adjusted model.
 
+## Modelling code
+
+- [Fit the baseline and adjusted non-spatial models in R](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/scripts/04_nonspatial_models.R)
+- [Build the spatial mesh and check the cluster locations in R](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/scripts/05_spatial_mesh.R)
+
+For the spatial analysis, I used a mesh with 791 vertices. I checked that all 615 survey clusters were linked to the mesh before using it for prediction.
+
 ## Data and acknowledgements
 
 The survey was produced by Ghana Statistical Service and ICF. Researchers can consult the [2022 Ghana DHS data catalogue and access conditions](https://microdata.worldbank.org/catalog/6122/study-description). The household records and survey-cluster coordinates are held in the private analysis project.
