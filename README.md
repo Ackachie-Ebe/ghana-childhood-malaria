@@ -1,0 +1,25 @@
+# Mapping childhood malaria test positivity in Ghana
+
+**Enoch Ackachie-Ebe | 2022 Ghana Demographic and Health Survey**
+
+A survey records what happened in the communities it reached. My question was how much those observations could tell us about the places between them. I used malaria rapid-test results from children aged 6–59 months to model geographic variation in test positivity and to show how uncertain the estimates were.
+
+## From survey tests to a map
+
+I analysed 4,397 children with valid rapid tests across 615 survey clusters. Of those tested, 894 had a positive result. These are counts from the analytic sample. I linked each cluster’s number of positive tests and number tested to its survey location and used Bayesian binomial models in R-INLA.
+
+I prepared two maps from the spatial baseline model. One shows predicted test positivity. The other shows the posterior standard deviation in percentage points. I used a common set of 11,010 prediction locations with complete predictor data. Reading the maps together lets a reader see both the estimated level of positivity and how precisely the model estimates it.
+
+## What the adjusted model showed
+
+I examined travel time to a city, local insecticide-treated net coverage and a rainfall-to-potential-evapotranspiration ratio. An additional 30 minutes of travel time was associated with approximately 16% higher odds of a positive rapid test after accounting for the other predictors and spatial variation (adjusted odds ratio 1.16, 95% credible interval 1.07–1.25). Travel time here measures access to a city. The data do not establish that longer travel caused higher malaria test positivity.
+
+## A decision that mattered
+
+The survey covariate for net coverage carries a 2020 label. I compared two net-use rasters with the survey-cluster values. The 2019 raster gave a closer match, so I documented it as a proxy when preparing the prediction data. The two baseline maps use the spatial effect and intercept. The travel-time association comes from the separate adjusted model.
+
+## Data and acknowledgements
+
+The survey was produced by Ghana Statistical Service and ICF. Researchers can consult the [2022 Ghana DHS data catalogue and access conditions](https://microdata.worldbank.org/catalog/6122/study-description). The household records and survey-cluster coordinates are held in the private analysis project.
+
+I adapted the spatial workflow taught in the *Geospatial Modelling and Mapping Training Workshop* facilitated by Prof. Justice Moses K. Aheto. My contribution was to apply it to the 2022 Ghana survey, check how the predictors matched across sources and interpret the predictions alongside their uncertainty.
