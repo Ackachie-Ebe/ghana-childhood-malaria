@@ -3,6 +3,7 @@
 **Enoch Ackachie-Ebe | 2022 Ghana Demographic and Health Survey**
 
 A survey records what happened in the communities it reached. My question was how much those observations could tell us about the places between them. I used malaria rapid-test results from children aged 6–59 months to model geographic variation in test positivity and to show how uncertain the estimates were.
+
 ## Explore the interactive maps
 
 - [Predicted malaria test positivity (%)](https://ackachie-ebe.github.io/ghana-childhood-malaria/baseline-positivity.html) — See how the model estimates rapid-test positivity among children aged 6–59 months across Ghana.
@@ -20,13 +21,24 @@ I prepared two maps from the spatial baseline model. One shows predicted test po
 
 I examined travel time to a city, local insecticide-treated net coverage and a rainfall-to-potential-evapotranspiration ratio. An additional 30 minutes of travel time was associated with approximately 16% higher odds of a positive rapid test after accounting for the other predictors and spatial variation (adjusted odds ratio 1.16, 95% credible interval 1.07–1.25). Travel time here measures access to a city. The data do not establish that longer travel caused higher malaria test positivity.
 
-I compared four models fitted to the same 615 survey clusters. The spatial baseline scored better on both model comparison criteria than the model with the three predictors alone. Adding net coverage, travel time to a city and aridity to the spatial baseline improved the fit further. DIC fell from 1674.31 to 1659.79 and WAIC fell from 1699.91 to 1688.57. Lower values are preferred for both criteria.
+My original comparison covered four models fitted to the same 615 survey clusters. The spatial baseline scored better on both model comparison criteria than the model with the three predictors alone. Adding net coverage, travel time to a city and aridity to the spatial baseline improved the fit further. DIC fell from 1674.31 to 1659.79 and WAIC fell from 1699.91 to 1688.57. Lower values are preferred for both criteria.
 
 [View the four-model comparison table](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/results/model-comparison.csv)
 
+### Sensitivity to differences between clusters
+
+I refitted the adjusted spatial model with an independent random intercept for each of the 615 survey clusters. This allowed clusters to differ in their underlying test positivity even after accounting for net coverage, travel time, aridity and the shared spatial pattern.
+
+| Adjusted model | Odds ratio per 30 additional minutes to a city | 95% credible interval | DIC | WAIC |
+| --- | ---: | ---: | ---: | ---: |
+| Spatial effect | 1.16 | 1.07–1.25 | 1659.79 | 1688.57 |
+| Spatial effect and independent cluster intercept | 1.17 | 1.08–1.28 | 1620.74 | 1619.91 |
+
+The travel-time estimate changed little, from 16% to 17% higher odds of a positive rapid test. Its credible interval widened slightly and remained above 1. Both fit criteria favoured the model with the additional cluster effect.
+
 ## A decision that mattered
 
-The survey covariate for net coverage carries a 2020 label. I compared two net-use rasters with the survey-cluster values. The 2019 raster gave a closer match, so I documented it as a proxy when preparing the prediction data. The two baseline maps use the spatial effect and intercept. The travel-time association comes from the separate adjusted model.
+The survey covariate for net coverage carries a 2020 label. I compared two net-use rasters with the survey-cluster values. The 2019 raster gave a closer match, so I documented it as a proxy when preparing the prediction data. The two baseline maps use the spatial effect and intercept. The travel-time estimates come from the adjusted spatial models.
 
 ## Modelling code
 
