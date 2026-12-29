@@ -44,6 +44,9 @@ The survey covariate for net coverage carries a 2020 label. I compared two net-u
 
 - [Fit the baseline and adjusted non-spatial models in R](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/scripts/04_nonspatial_models.R)
 - [Build the spatial mesh and check the cluster locations in R](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/scripts/05_spatial_mesh.R)
+- [Fit the spatial baseline model and predict malaria test positivity](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/scripts/07_spatial_baseline.R)
+- [Fit the adjusted spatial model and test sensitivity to a cluster random effect](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/scripts/09_spatial_adjusted.R)
+- [Compare the four original models using DIC and WAIC](https://github.com/Ackachie-Ebe/ghana-childhood-malaria/blob/main/scripts/10_model_comparison.R)
 
 For the spatial analysis, I used a mesh with 791 vertices. I checked that all 615 survey clusters were linked to the mesh before using it for prediction.
 
@@ -51,4 +54,4 @@ For the spatial analysis, I used a mesh with 791 vertices. I checked that all 61
 
 The survey was produced by Ghana Statistical Service and ICF. Researchers can consult the [2022 Ghana DHS data catalogue and access conditions](https://microdata.worldbank.org/catalog/6122/study-description). The household records and survey-cluster coordinates are held in the private analysis project.
 
-I adapted the spatial workflow taught in the *Geospatial Modelling and Mapping Training Workshop* facilitated by Prof. Justice Moses K. Aheto. My contribution was to apply it to the 2022 Ghana survey, check how the predictors matched across sources and interpret the predictions alongside their uncertainty.
+I used the R workflow from the *Geospatial Modelling and Mapping Training Workshop*, facilitated by Prof. Justice Moses K. Aheto, to guide the spatial analysis. For this project, I linked rapid-test results from the 2022 Ghana Demographic and Health Survey to survey clusters and mapped predicted childhood malaria test positivity alongside its uncertainty. I also checked whether the association with travel time to a city held after allowing for additional variation between clusters.
